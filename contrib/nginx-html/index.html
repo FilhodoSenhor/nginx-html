@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Welcome to nginx!</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+
+    :root {
+      --bg: #f5f7fa;
+      --text: #1f2d3d;
+      --primary: #006699;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --link: #005a9c;
+      --select-bg: #ffffff;
+      --select-text: #1f2d3d;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --text: #e6edf3;
+        --primary: #4db3ff;
+        --card: #1a1f24;
+        --border: #2a2f36;
+        --link: #79c0ff;
+        --select-bg: #1a1f24;
+        --select-text: #e6edf3;
+      }
+    }
+    
+    @media (max-width: 480px) {
+	.status-bar div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+	}
+	}
+
+	@media (max-width: 480px) {
+	body {
+    padding: 1.2em 1em;
+    font-size: 0.95em;
+	}
+
+	.card {
+    padding: 1em;
+	}
+
+	select {
+    width: 100%;
+    margin-top: 10px;
+	}
+
+	h1,
+	h2 {
+    font-size: 1.2em;
+	}
+	}
+
+
+    html { color-scheme: light dark; }
+    body {
+      margin: 0 auto;
+      padding: 2.5em 1.5em;
+      max-width: 820px;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1 { color: var(--primary); margin-top: 0; }
+    h2 { margin-top: 1.6em; color: var(--primary); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2em 1.2em;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    label { font-weight: bold; }
+    select {
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--select-bg);
+      color: var(--select-text);
+      outline: none;
+    }
+
+    ul { padding-left: 1.2em; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-note { margin-bottom: 1em; }
+
+    .status-bar {
+	margin-top: 2em;
+	padding: 0.8em;
+	background: var(--card);
+	border-top: 1px solid var(--border);
+	font-size: 0.9em;
+	text-align: center;
+	color: var(--text);
+	}
+
+    .status-ok { color: green; font-weight: bold; }
+
+	</style>
+	<script>
+	const i18n = {           
+
+de: {
+    title: "Willkommen bei Nginx!",
+    intro: "Wenn Sie diese Seite sehen, wurde der Nginx-Webserver erfolgreich installiert und läuft. Weitere Konfiguration kann erforderlich sein.",
+    thanks: "Danke, dass Sie Nginx verwenden.",
+    capabilitiesTitle: "Was Nginx kann",
+    capabilities: [
+      "Einfache HTML-Seiten bereitstellen",
+      "Reverse Proxy konfigurieren",
+      "Lastverteilung zwischen Servern",
+      "Sichere HTTPS-Verbindungen verwalten",
+      "Cache und Kompression für Leistung"
+    ],
+    linksTitle: "Nützliche Links",
+    links: [
+      { label: "IONOS Nginx Tutorial", url: "https://www.ionos.de/digitalguide/server/konfiguration/nginx-tutorial-erste-schritte-mit-der-nginxconf/" },
+      { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+      { label: "Serverspace Anleitung", url: "https://serverspace.io/de/support/help/installing-and-configuring-nginx/" },
+      { label: "Ubuntuusers.de Wiki", url: "https://wiki.ubuntuusers.de/nginx/" }
+    ],
+    statusLabel: "Status",
+    statusValue: "Nginx aktiv",
+    timeLabel: "Aktuelle Uhrzeit"
+	},
+  
+es: {
+    title: "¡Bienvenido a Nginx!",
+    intro: "Si ves esta página, el servidor web Nginx se ha instalado correctamente y está funcionando. Puede requerirse configuración adicional.",
+    thanks: "Gracias por usar Nginx.",
+    capabilitiesTitle: "Qué puede hacer Nginx",
+    capabilities: [
+      "Servir páginas HTML simples",
+      "Configurar proxy inverso",
+      "Balanceo de carga entre servidores",
+      "Gestionar conexiones seguras con HTTPS",
+      "Caché y compresión para rendimiento"
+    ],
+    linksTitle: "Enlaces útiles",
+    links: [
+      { label: "Guía para principiantes (Runebook)", url: "https://runebook.dev/es/docs/nginx/beginners_guide" },
+      { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+      { label: "O’Reilly Nginx Cookbook (inglés)", url: "https://www.oreilly.com/library/view/nginx-cookbook-3a/9781098198978/ch01.html" }
+    ],
+    statusLabel: "Estado",
+    statusValue: "Nginx activo",
+    timeLabel: "Hora actual"
+	},
+  
+ en: {
+    title: "Welcome to nginx!",
+    intro: "If you see this page, the nginx web server is successfully installed and working. Further configuration is required.",
+    thanks: "Thank you for using nginx.",
+    capabilitiesTitle: "What Nginx can do",
+    capabilities: [
+      "Serve simple HTML pages",
+      "Configure reverse proxy",
+      "Load balancing between servers",
+      "Manage secure HTTPS connections",
+      "Cache and compression for performance"
+    ],
+    linksTitle: "Useful links",
+    links: [
+      { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+      { label: "Official Documentation", url: "https://nginx.org/en/docs/" }
+    ],
+    statusLabel: "Status",
+    statusValue: "Nginx active",
+    timeLabel: "Current time"
+  },
+  
+fr: {
+    title: "Bienvenue sur Nginx !",
+    intro: "Si vous voyez cette page, le serveur web Nginx est installé avec succès et fonctionne. Une configuration supplémentaire peut être nécessaire.",
+    thanks: "Merci d'utiliser Nginx.",
+    capabilitiesTitle: "Ce que Nginx peut faire",
+    capabilities: [
+      "Servir des pages HTML simples",
+      "Configurer un proxy inverse",
+      "Répartition de charge entre serveurs",
+      "Gérer des connexions HTTPS sécurisées",
+      "Cache et compression pour les performances"
+    ],
+    linksTitle: "Liens utiles",
+    links: [
+      { label: "Easycoding.fr Guide complet", url: "https://easycoding.fr/guide-complet-sur-nginx-installation-et-configuration/" },
+      { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+      { label: "Ubuntu-fr Wiki", url: "https://doc.ubuntu-fr.org/nginx" }
+    ],
+    statusLabel: "Statut",
+    statusValue: "Nginx actif",
+    timeLabel: "Heure actuelle"
+	},
+  
+it: {
+	title: "Benvenuto su Nginx!",
+	intro: "Se vedi questa pagina, il server web Nginx è stato installato correttamente e funziona. Potrebbe essere necessaria ulteriore configurazione.",
+	thanks: "Grazie per usare Nginx.",
+	capabilitiesTitle: "Cosa può fare Nginx",
+	capabilities: [
+    "Servire pagine HTML semplici",
+    "Configurare proxy inverso",
+    "Bilanciare il carico tra server",
+    "Gestire connessioni sicure HTTPS",
+    "Cache e compressione per le prestazioni"
+	],
+	linksTitle: "Link utili",
+	links: [
+    { label: "Documentazione ufficiale", url: "https://nginx.org/en/docs/" },
+    { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+    { label: "Guida introduttiva (DigitalOcean, EN)", url: "https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04" }
+	],
+	statusLabel: "Stato",
+	statusValue: "Nginx attivo",
+	timeLabel: "Ora corrente"
+	},
+
+pt: {
+    title: "Bem-vindo ao Nginx!",
+    intro: "Se você vê esta página, o servidor web Nginx foi instalado com sucesso e está funcionando. Pode ser necessário configurar mais opções.",
+    thanks: "Obrigado por usar o Nginx.",
+    capabilitiesTitle: "O que o Nginx pode fazer",
+    capabilities: [
+      "Servir páginas HTML simples",
+      "Configurar proxy reverso",
+      "Balancear carga entre servidores",
+      "Gerenciar conexões seguras com HTTPS",
+      "Cache e compressão para desempenho"
+    ],
+    linksTitle: "Links úteis",
+    links: [
+      { label: "Documentação oficial (inglês)", url: "https://nginx.org/en/docs/" },
+      { label: "Guia completo (Nerd Expert)", url: "https://nerdexpert.com.br/introducao-ao-nginx-guia-completo-para-devops-e-infraestrutura/" },
+      { label: "Guia em português (Red Hat)", url: "https://docs.redhat.com/pt-br/documentation/red_hat_enterprise_linux/8/html/deploying_different_types_of_servers/configuring-nginx-as-a-web-server-that-provides-different-content-for-different-domains_setting-up-and-configuring-nginx" },
+      { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" }
+    ],
+    statusLabel: "Status",
+    statusValue: "Nginx ativo",
+    timeLabel: "Hora atual"
+	},
+  
+ru: {
+	title: "Добро пожаловать в Nginx!",
+	intro: "Если вы видите эту страницу, веб‑сервер Nginx успешно установлен и работает. Может потребоваться дополнительная настройка.",
+	thanks: "Спасибо за использование Nginx.",
+	capabilitiesTitle: "Что умеет Nginx",
+	capabilities: [
+    "Обслуживать простые HTML‑страницы",
+    "Настраивать обратный прокси",
+    "Распределять нагрузку между серверами",
+    "Управлять безопасными HTTPS‑соединениями",
+    "Кэширование и сжатие для повышения производительности"
+	],
+	linksTitle: "Полезные ссылки",
+	links: [
+    { label: "Официальная документация", url: "https://nginx.org/en/docs/" },
+    { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+    { label: "Руководство по установке (Ubuntu, EN)", url: "https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview" }
+	],
+	statusLabel: "Статус",
+	statusValue: "Nginx активен",
+	timeLabel: "Текущее время"
+	},
+
+zh: {
+	title: "欢迎使用 Nginx！",
+	intro: "如果您看到此页面，说明 Nginx 网络服务器已成功安装并正在运行。可能需要进一步配置。",
+	thanks: "感谢您使用 Nginx。",
+	capabilitiesTitle: "Nginx 可以做什么",
+	capabilities: [
+    "提供简单的 HTML 页面",
+    "配置反向代理",
+    "在服务器之间进行负载均衡",
+    "管理安全的 HTTPS 连接",
+    "通过缓存和压缩提升性能"
+	],
+	linksTitle: "实用链接",
+	links: [
+    { label: "Nginx 官方文档", url: "https://nginx.org/en/docs/" },
+    { label: "Nginx Wiki", url: "https://www.nginx.com/resources/wiki/" },
+    { label: "初学者安装指南 (EN)", url: "https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04" }
+	],
+	statusLabel: "状态",
+	statusValue: "Nginx 活跃",
+	timeLabel: "当前时间"
+	}
+
+	};
+
+	function render(lang) {
+	const base = i18n.en;
+	const t = { ...base, ...(i18n[lang] || {}) };
+
+	document.documentElement.lang = lang;
+	document.getElementById("title").textContent = t.title;
+	document.getElementById("intro").textContent = t.intro;
+
+	const capList = document.getElementById("capabilities");
+	capList.innerHTML = "";
+	t.capabilities.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    capList.appendChild(li);
+	});
+	document.getElementById("capTitle").textContent = t.capabilitiesTitle;
+
+	const linksList = document.getElementById("links");
+	linksList.innerHTML = "";
+	t.links.sort((a, b) => a.label.localeCompare(b.label)).forEach(link => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.textContent = link.label;
+    a.rel = "noopener";
+    li.appendChild(a);
+    linksList.appendChild(li);
+	});
+	document.getElementById("linksTitle").textContent = t.linksTitle;
+	document.getElementById("thanks").textContent = t.thanks;
+	document.getElementById("statusLabel").textContent = t.statusLabel + ":";
+	document.querySelector("#status .status-ok").textContent = t.statusValue;
+	document.getElementById("timeLabel").textContent = t.timeLabel + ":";
+}
+	document.addEventListener("DOMContentLoaded", () => {
+	const select = document.getElementById("lang");  
+	const browserLang = (navigator.language || "en").split("-")[0];
+	const initialLang = i18n[browserLang] ? browserLang : "en";
+
+	select.value = initialLang;
+	render(initialLang);
+
+	select.addEventListener("change", () => render(select.value));
+	});
+
+	function updateTime() {
+	const now = new Date().toLocaleString();
+	document.getElementById("time").textContent = now;
+	}
+	setInterval(updateTime, 1000);
+	updateTime();
+	</script>
+</head>
+<body>
+	<div class="card top-note">
+    <h1 id="title">Welcome to nginx!</h1>
+    <p id="intro">If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
+
+    <label for="lang">Select language:</label><br>
+    <select id="lang" aria-label="Select language">
+      
+      <option value="de">Deutsch</option>
+      
+      <option value="es">Español</option>
+      
+      <option value="en">English</option>
+      
+      <option value="fr">Français</option>
+      
+      <option value="it">Italiano</option>
+      
+      <option value="pt">Português</option>
+      
+      <option value="ru">Русский</option>
+      
+      <option value="zh">中文 (简体)</option>
+
+    </select>
+	</div>
+
+	<div class="card">
+    <h2 id="capTitle">What Nginx can do</h2>
+    <ul id="capabilities"></ul>
+
+    <h2 id="linksTitle">Useful links</h2>
+    <ul id="links"></ul>
+
+    <p id="thanks"><em>Thank you for using nginx.</em></p>
+	</div>
+
+<footer class="status-bar">
+	<div id="status">
+    <strong id="statusLabel">Status:</strong>
+    <span class="status-ok">Nginx ativo</span> |
+    <strong id="timeLabel">Hora atual:</strong>
+    <span id="time"></span>
+	</div>
+</footer>
+</body>
+</html>
